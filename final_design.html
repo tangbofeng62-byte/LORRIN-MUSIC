@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Lorrin's Music</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
@@ -53,6 +53,29 @@
         background: rgba(255, 255, 255, 0.1);
         backdrop-filter: blur(16px);
         border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .player-glass:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .btn-primary {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      }
+      .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(249, 115, 22, 0.2);
+      }
+      .card-hover {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
       }
       .lyrics-container {
         height: 140px;
@@ -105,16 +128,16 @@
   <div id="welcomeScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 transition-all duration-1500 ease-in-out">
     <!-- 背景装饰 -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
-      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/30 rounded-full filter blur-[100px] animate-pulse-slow"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-accent/20 rounded-full filter blur-[80px] animate-pulse-slow" style="animation-delay: 2s"></div>
-        <div class="absolute top-1/2 right-1/3 w-64 h-64 bg-secondary/20 rounded-full filter blur-[90px] animate-pulse-slow" style="animation-delay: 1s"></div>
+      <div class="absolute top-1/4 left-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-primary/30 rounded-full filter blur-[100px] animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-60 h-60 sm:w-80 sm:h-80 bg-accent/20 rounded-full filter blur-[80px] animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute top-1/2 right-1/3 w-48 h-48 sm:w-64 sm:h-64 bg-secondary/20 rounded-full filter blur-[90px] animate-pulse-slow" style="animation-delay: 1s"></div>
     </div>
 
-    <div class="text-center p-8 rounded-3xl bg-gradient-to-br from-primary/20 to-dark/30 backdrop-blur-xl border border-white/10 max-w-md mx-4 transform transition-all duration-700 hover:scale-105 hover:shadow-[0_0_30px_rgba(50,50,50,0.3)]">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-shadow tracking-wider">欢迎使用</h1>
-      <h2 class="text-5xl md:text-6xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-gray-500 font-black tracking-tight leading-tight">Lorrin's Music</h2>
-      <p class="text-white/70 mb-8 transition-opacity duration-500 hover:text-white/90">点击任意位置开始使用</p>
-      <div class="w-40 h-1 bg-gradient-to-r from-gray-400 to-gray-600 mx-auto rounded-full animate-pulse-slow"></div>
+    <div class="text-center p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-primary/20 to-dark/30 backdrop-blur-xl border border-white/10 max-w-md mx-4 transform transition-all duration-700 hover:scale-105 hover:shadow-[0_0_30px_rgba(50,50,50,0.3)]">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-shadow tracking-wider">欢迎使用</h1>
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 sm:mb-8 text-transparent bg-clip-text bg-gradient-to-r from-gray-300 to-gray-500 font-black tracking-tight leading-tight">Lorrin's Music</h2>
+      <p class="text-white/70 mb-6 sm:mb-8 transition-opacity duration-500 hover:text-white/90">点击任意位置开始使用</p>
+      <div class="w-32 sm:w-40 h-1 bg-gradient-to-r from-gray-400 to-gray-600 mx-auto rounded-full animate-pulse-slow"></div>
     </div>
   </div>
   <!-- 动态背景图片容器 -->
@@ -276,12 +299,12 @@
   </script>
 
   <!-- 头部区域 -->
-  <header class="relative z-10 w-full flex justify-between items-center pt-4 pb-2 mb-40">
-    <div class="text-5xl md:text-7xl font-bold text-shadow flex items-center space-x-2">
-      <img src="music_logo.svg" alt="音乐logo" class="w-12 h-12 md:w-16 md:h-16 inline-block mr-2">
+  <header class="relative z-10 w-full flex justify-between items-center pt-4 pb-2 mb-6 sm:mb-12 md:mb-20 lg:mb-40">
+    <div class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-shadow flex items-center space-x-2">
+      <img src="music_logo.svg" alt="音乐logo" class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 inline-block mr-2">
       <span>Lorrin's music</span>
     </div>
-    <button class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all duration-300">
+    <button class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 btn-primary">
       <i class="fa fa-random" aria-hidden="true"></i>
     </button>
   </header>
@@ -289,94 +312,94 @@
   <!-- 主内容区 -->
   <main class="relative z-10 flex flex-col items-center justify-center flex-grow w-full max-w-md mx-auto">
     <!-- 专辑封面容器 - 包含当前、上一首和下一首 -->
-    <div class="flex items-center justify-center space-x-6 md:space-x-10 mb-8">
+    <div class="flex items-center justify-center space-x-2 sm:space-x-4 md:space-x-6 lg:space-x-10 mb-6 sm:mb-8">
       <!-- 上一首歌曲封面 (Julie) -->
-      <div id="prevAlbumCover" class="relative w-48 h-48 md:w-60 md:h-60 rounded-2xl shadow-xl overflow-hidden opacity-60 transform scale-90 -rotate-6 hover:opacity-90 hover:scale-100 hover:-rotate-3 hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-blue-500">
+      <div id="prevAlbumCover" class="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden opacity-60 transform scale-90 -rotate-6 hover:opacity-90 hover:scale-100 hover:-rotate-3 hover:shadow-2xl cursor-pointer border border-blue-500 sm:border-2 hidden sm:block card-hover">
         <img src="album15.svg" alt="Julie专辑封面" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-3">
-          <p class="text-white font-medium">Julie</p>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-2 sm:p-3">
+          <p class="text-white font-medium text-xs sm:text-sm">Julie</p>
         </div>
-        <div class="absolute top-3 left-3 bg-black/50 text-white text-xs px-2 py-1 rounded-full">
+        <div class="absolute top-2 left-2 bg-black/50 text-white text-[10px] sm:text-xs px-1 sm:px-2 py-1 rounded-full">
           <i class="fa fa-step-backward mr-1"></i> 上一首
         </div>
       </div>
 
       <!-- 当前歌曲封面 (不称职的天才) -->
-      <div id="currentAlbumCover" class="relative w-64 h-64 md:w-80 md:h-80 rounded-3xl shadow-[0_0_30px_rgba(249,115,22,0.5)] overflow-hidden animate-float z-10 border-2 border-accent/50 transform transition-all duration-500 hover:scale-105 hover:shadow-[0_0_40px_rgba(249,115,22,0.7)]">
+      <div id="currentAlbumCover" class="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-2xl sm:rounded-3xl shadow-[0_0_20px_rgba(249,115,22,0.4)] sm:shadow-[0_0_30px_rgba(249,115,22,0.5)] overflow-hidden animate-float z-10 border border-accent/50 sm:border-2 card-hover">
         <img src="album2.svg" alt="不称职的天才专辑封面" class="w-full h-full object-cover transform transition-transform duration-700 hover:scale-110">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4">
-          <p class="text-white font-bold text-lg drop-shadow-lg">不称职的天才</p>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-3 sm:p-4">
+          <p class="text-white font-bold text-sm sm:text-lg drop-shadow-lg">不称职的天才</p>
         </div>
         <div class="absolute inset-0 bg-gradient-radial from-accent/20 to-transparent opacity-50"></div>
       </div>
 
       <!-- 下一首歌曲封面 (焦虑) -->
-      <div id="nextAlbumCover" class="relative w-48 h-48 md:w-60 md:h-60 rounded-2xl shadow-xl overflow-hidden opacity-60 transform scale-90 rotate-6 hover:opacity-90 hover:scale-100 hover:rotate-3 hover:shadow-2xl transition-all duration-300 cursor-pointer border-2 border-blue-500">
+      <div id="nextAlbumCover" class="relative w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 rounded-xl sm:rounded-2xl shadow-xl overflow-hidden opacity-60 transform scale-90 rotate-6 hover:opacity-90 hover:scale-100 hover:rotate-3 hover:shadow-2xl cursor-pointer border border-blue-500 sm:border-2 hidden sm:block card-hover">
         <img src="album1.svg" alt="焦虑专辑封面" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-3">
-          <p class="text-white font-medium">焦虑</p>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-2 sm:p-3">
+          <p class="text-white font-medium text-xs sm:text-sm">焦虑</p>
         </div>
-        <div class="absolute top-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded-full">
+        <div class="absolute top-2 right-2 bg-black/50 text-white text-[10px] sm:text-xs px-1 sm:px-2 py-1 rounded-full">
           下一首 <i class="fa fa-step-forward ml-1"></i>
         </div>
       </div>
     </div>
 
     <!-- 音乐信息 - 移到专辑封面下方 -->
-    <div class="text-center mb-6 w-full max-w-xs">
-      <h2 id="songTitle" class="text-2xl font-bold mb-1">歌曲名称</h2>
+    <div class="text-center mb-4 sm:mb-6 w-full max-w-xs sm:max-w-sm">
+      <h2 id="songTitle" class="text-xl sm:text-2xl font-bold mb-1">歌曲名称</h2>
       <p id="artistName" class="text-white/70 mb-2">艺术家</p>
 
       <!-- 控制按钮 - 移到此处 -->
-      <div class="flex items-center justify-center space-x-10 mt-2">
-        <button class="text-white/70 hover:text-white transition-colors p-2">
-          <i class="fa fa-step-backward text-4xl" aria-hidden="true"></i>
+      <div class="flex items-center justify-center space-x-6 sm:space-x-8 md:space-x-10 mt-2">
+        <button class="text-white/70 hover:text-white btn-primary p-1 sm:p-2 block sm:hidden">
+          <i class="fa fa-step-backward text-3xl" aria-hidden="true"></i>
         </button>
-        <button id="footerPlayBtn" class="text-accent hover:scale-105 transition-all duration-300 p-2">
-          <i class="fa fa-play text-3xl" aria-hidden="true"></i>
+        <button id="footerPlayBtn" class="text-accent btn-primary p-2">
+          <i class="fa fa-play text-3xl sm:text-4xl" aria-hidden="true"></i>
         </button>
-        <button class="text-white/70 hover:text-white transition-colors p-2">
-          <i class="fa fa-step-forward text-4xl" aria-hidden="true"></i>
+        <button class="text-white/70 hover:text-white transition-colors p-1 sm:p-2 block sm:hidden">
+          <i class="fa fa-step-forward text-3xl" aria-hidden="true"></i>
         </button>
       </div>
     </div>
   </main>
 
   <!-- 歌词显示区域 -->
-  <div class="relative z-10 w-full max-w-md mx-auto mt-2 player-glass rounded-2xl p-4 shadow-lg overflow-hidden">
-    <div id="lyricsContainer" class="h-48 overflow-hidden text-center py-2">
-      <div id="lyricsList" class="space-y-3 min-h-[120px]">
+  <div class="relative z-10 w-full max-w-md mx-auto mt-2 player-glass rounded-2xl p-3 sm:p-4 shadow-lg overflow-hidden">
+    <div id="lyricsContainer" class="h-32 sm:h-48 overflow-hidden text-center py-2">
+      <div id="lyricsList" class="space-y-2 sm:space-y-3 min-h-[100px] sm:min-h-[120px]">
         <!-- 歌词将通过JavaScript动态加载 -->
       </div>
     </div>
   </div>
 
   <!-- 底部播放器 -->
-  <footer class="relative z-10 w-full max-w-md mx-auto mt-2 player-glass rounded-2xl p-4 shadow-lg">
-    <div class="flex flex-col space-y-3">
+  <footer class="relative z-10 w-full max-w-md mx-auto mt-2 player-glass rounded-2xl p-3 sm:p-4 shadow-lg">
+    <div class="flex flex-col space-y-2 sm:space-y-3">
       <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <img id="footerAlbumCover" src="album2.svg" alt="专辑封面" class="w-10 h-10 rounded-lg object-cover">
-          <div>
-            <p id="footerSongTitle" class="font-medium text-sm truncate w-32">当前播放</p>
-            <p id="footerArtistName" class="text-white/70 text-xs">艺术家</p>
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <img id="footerAlbumCover" src="album2.svg" alt="专辑封面" class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover">
+          <div class="hidden sm:block">
+            <p id="footerSongTitle" class="font-medium text-xs sm:text-sm truncate w-32">当前播放</p>
+            <p id="footerArtistName" class="text-white/70 text-[10px] sm:text-xs">艺术家</p>
           </div>
         </div>
-        <div class="flex items-center space-x-2">
-          <button id="volumeBtn" class="text-white/70 hover:text-white transition-colors p-1">
+        <div class="flex items-center space-x-1 sm:space-x-2">
+          <button id="volumeBtn" class="text-white/70 hover:text-white btn-primary p-1">
             <i class="fa fa-volume-up" aria-hidden="true"></i>
           </button>
-          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" class="w-20 h-1 bg-white/30 rounded-full appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"/>
+          <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7" class="w-16 sm:w-20 h-1 bg-white/30 rounded-full appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"/>
         </div>
       </div>
 
       <!-- 进度条 - 移到底部播放器 -->
       <div class="w-full">
-        <div class="relative h-2 md:h-3 bg-white/30 rounded-full overflow-hidden cursor-pointer group">
+        <div class="relative h-1.5 sm:h-2 md:h-3 bg-white/30 rounded-full overflow-hidden cursor-pointer group">
           <div id="progressBar" class="absolute h-full bg-accent rounded-full w-0 transition-all duration-300 group-hover:bg-accent/90"></div>
-          <div class="absolute h-4 w-4 bg-accent rounded-full shadow-lg top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" id="progressHandle"></div>
+          <div class="absolute h-3 w-3 sm:h-4 sm:w-4 bg-accent rounded-full shadow-lg top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" id="progressHandle"></div>
         </div>
-        <div class="flex justify-between text-xs md:text-sm mt-1 text-white/70">
+        <div class="flex justify-between text-[10px] sm:text-xs md:text-sm mt-0.5 sm:mt-1 text-white/70">
           <span id="currentTime">0:00</span>
           <span id="duration">0:00</span>
         </div>
